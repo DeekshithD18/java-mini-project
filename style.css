@@ -1,0 +1,370 @@
+
+/* ==========================================
+   SPORTS TOURNAMENT MANAGEMENT SYSTEM
+   CSS STYLING
+   ========================================== */
+
+
+/* 1. GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+
+/* 2. HEADER SECTION */
+
+header {
+    background: linear-gradient(135deg, #14213d, #1d3557);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+header p {
+    font-size: 15px;
+    color: #dbeafe;
+}
+
+
+/* 3. NAVIGATION BAR */
+
+nav {
+    background-color: #1d3557;
+    padding: 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 18px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #fca311;
+}
+
+
+/* 4. MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 30px auto;
+}
+
+
+/* 5. COMMON SECTION DESIGN */
+
+.section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    scroll-margin-top: 75px;
+}
+
+.section h2 {
+    color: #14213d;
+    font-size: 23px;
+    margin-bottom: 22px;
+    border-left: 5px solid #fca311;
+    padding-left: 12px;
+}
+
+.section h3 {
+    color: #1d3557;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+
+/* 6. DASHBOARD CARDS */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat {
+    background: linear-gradient(135deg, #e8f1fc, #dbeafe);
+    padding: 25px 15px;
+    border-radius: 10px;
+    text-align: center;
+    border-bottom: 4px solid #fca311;
+    transition: transform 0.3s;
+}
+
+.stat:hover {
+    transform: translateY(-5px);
+}
+
+.stat h3 {
+    font-size: 32px;
+    color: #e76f51;
+    margin: 0 0 8px;
+}
+
+.stat p {
+    color: #334155;
+    font-weight: bold;
+}
+
+
+/* 7. FORM DESIGN */
+
+form {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: #334155;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #ffffff;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+
+
+/* 8. BUTTON DESIGN */
+
+button {
+    background-color: #1d3557;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #e76f51;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+/* 9. DELETE BUTTON */
+
+.delete-btn {
+    background-color: #dc2626;
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.delete-btn:hover {
+    background-color: #991b1b;
+}
+
+
+/* 10. TABLE DESIGN */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    background-color: white;
+}
+
+thead {
+    background-color: #1d3557;
+    color: white;
+}
+
+th {
+    padding: 14px;
+    font-size: 14px;
+    text-align: center;
+}
+
+td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+tbody tr:hover {
+    background-color: #e0edff;
+}
+
+
+/* 11. SUCCESS MESSAGE */
+
+.message {
+    color: #15803d;
+    font-weight: bold;
+    margin-top: 12px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+
+/* 12. FOOTER SECTION */
+
+footer {
+    background-color: #14213d;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 14px;
+}
+
+
+/* 13. RESPONSIVE DESIGN FOR TABLETS */
+
+@media screen and (max-width: 900px) {
+
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+}
+
+
+/* 14. RESPONSIVE DESIGN FOR MOBILE */
+
+@media screen and (max-width: 600px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+
+    nav {
+        padding: 10px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 6px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 95%;
+        margin: 15px auto;
+    }
+
+    .section {
+        padding: 15px;
+    }
+
+    .section h2 {
+        font-size: 19px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 18px 8px;
+    }
+
+    .stat h3 {
+        font-size: 25px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    button {
+        width: auto;
+    }
+}
+
+
+/* 15. SMALL MOBILE SCREEN */
+
+@media screen and (max-width: 350px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+}
+
+/* ==========================================
+   END OF SPORTS TOURNAMENT CSS
+   ========================================== */

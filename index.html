@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Tournament Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #14213d;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        nav {
+            background: #1d3557;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #fca311;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #00000012;
+        }
+
+        h2 {
+            color: #1d3557;
+            margin-bottom: 18px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .stat {
+            background: #e8f1fc;
+            padding: 22px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 30px;
+            color: #e76f51;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #1d3557;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e76f51;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #1d3557;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            padding: 7px 12px;
+        }
+
+        .message {
+            margin-top: 12px;
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #14213d;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            .container {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏆 Sports Tournament Management System</h1>
+    <p>Manage Teams | Schedule Matches | Track Scores | View Results</p>
+</header>
+
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#teams">Teams</a>
+    <a href="#matches">Matches</a>
+    <a href="#results">Results</a>
+</nav>
+
+<div class="container">
+
+    <!-- DASHBOARD -->
+
+    <section class="section" id="dashboard">
+        <h2>📊 Tournament Dashboard</h2>
+
+        <div class="dashboard">
+
+            <div class="stat">
+                <h3 id="teamCount">0</h3>
+                <p>Total Teams</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="matchCount">0</h3>
+                <p>Total Matches</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="completedCount">0</h3>
+                <p>Completed Matches</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="upcomingCount">0</h3>
+                <p>Upcoming Matches</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- TEAM REGISTRATION -->
+
+    <section class="section" id="teams">
+
+        <h2>👥 Team Registration</h2>
+
+        <form id="teamForm">
+
+            <label>Team Name</label>
+            <input type="text" id="teamName"
+                   placeholder="Enter team name" required>
+
+            <label>Sport Name</label>
+            <select id="sportName" required>
+                <option value="">Select Sport</option>
+                <option>Cricket</option>
+                <option>Football</option>
+                <option>Basketball</option>
+                <option>Volleyball</option>
+                <option>Badminton</option>
+            </select>
+
+            <label>Captain Name</label>
+            <input type="text" id="captainName"
+                   placeholder="Enter captain name" required>
+
+            <button type="submit">Register Team</button>
+
+        </form>
+
+        <p class="message" id="teamMessage"></p>
+
+        <h3>Registered Teams</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Team ID</th>
+                    <th>Team Name</th>
+                    <th>Sport</th>
+                    <th>Captain</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="teamTable"></tbody>
+        </table>
+
+    </section>
+
+
+    <!-- MATCH SCHEDULING -->
+
+    <section class="section" id="matches">
+
+        <h2>📅 Match Scheduling</h2>
+
+        <form id="matchForm">
+
+            <label>Team 1</label>
+            <select id="team1" required>
+                <option value="">Select Team 1</option>
+            </select>
+
+            <label>Team 2</label>
+            <select id="team2" required>
+                <option value="">Select Team 2</option>
+            </select>
+
+            <label>Match Date</label>
+            <input type="date" id="matchDate" required>
+
+            <label>Sport</label>
+            <select id="matchSport" required>
+                <option value="">Select Sport</option>
+                <option>Cricket</option>
+                <option>Football</option>
+                <option>Basketball</option>
+                <option>Volleyball</option>
+                <option>Badminton</option>
+            </select>
+
+            <button type="submit">Schedule Match</button>
+
+        </form>
+
+        <p class="message" id="matchMessage"></p>
+
+        <h3>Match Schedule</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Match ID</th>
+                    <th>Team 1</th>
+                    <th>Team 2</th>
+                    <th>Date</th>
+                    <th>Sport</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="matchTable"></tbody>
+        </table>
+
+    </section>
+
+
+    <!-- RESULTS -->
+
+    <section class="section" id="results">
+
+        <h2>🏅 Match Results and Score Management</h2>
+
+        <form id="resultForm">
+
+            <label>Select Match</label>
+            <select id="resultMatch" required>
+                <option value="">Select Match</option>
+            </select>
+
+            <label>Team 1 Score</label>
+            <input type="number" id="score1"
+                   min="0" placeholder="Enter score" required>
+
+            <label>Team 2 Score</label>
+            <input type="number" id="score2"
+                   min="0" placeholder="Enter score" required>
+
+            <button type="submit">Update Result</button>
+
+        </form>
+
+        <p class="message" id="resultMessage"></p>
+
+        <h3>Final Results</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Match</th>
+                    <th>Score</th>
+                    <th>Winner</th>
+                </tr>
+            </thead>
+
+            <tbody id="resultTable"></tbody>
+        </table>
+
+    </section>
+
+</div>
+
+<footer>
+    <p>Sports Tournament Management System</p>
+    <p>Java Mini Project | Designed for Academic Purpose</p>
+</footer>
+
+
+<script>
+
+// Store teams and matches
+let teams = [];
+let matches = [];
+let results = [];
+
+// Generate team ID
+let teamID = 1;
+let matchID = 1;
+
+
+// Update Dashboard
+function updateDashboard() {
+
+    document.getElementById("teamCount").textContent =
+        teams.length;
+
+    document.getElementById("matchCount").textContent =
+        matches.length;
+
+    document.getElementById("completedCount").textContent =
+        matches.filter(m => m.status === "Completed").length;
+
+    document.getElementById("upcomingCount").textContent =
+        matches.filter(m => m.status === "Upcoming").length;
+}
+
+
+// Register Team
+document.getElementById("teamForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("teamName").value.trim();
+    let sport = document.getElementById("sportName").value;
+    let captain = document.getElementById("captainName").value.trim();
+
+    if (teams.some(t => t.name.toLowerCase() === name.toLowerCase()
+        && t.sport === sport)) {
+        alert("This team is already registered for this sport!");
+        return;
+    }
+
+    let team = {
+        id: teamID++,
+        name: name,
+        sport: sport,
+        captain: captain
+    };
+
+    teams.push(team);
+
+    displayTeams();
+    updateTeamOptions();
+    updateDashboard();
+
+    document.getElementById("teamMessage").textContent =
+        "Team registered successfully!";
+
+    this.reset();
+});
+
+
+// Display Teams
+function displayTeams() {
+
+    let table = document.getElementById("teamTable");
+    table.innerHTML = "";
+
+    teams.forEach(team => {
+
+        table.innerHTML += `
+        <tr>
+            <td>${team.id}</td>
+            <td>${team.name}</td>
+            <td>${team.sport}</td>
+            <td>${team.captain}</td>
+            <td>
+                <button class="delete-btn"
+                onclick="deleteTeam(${team.id})">
+                Delete
+                </button>
+            </td>
+        </tr>`;
+    });
+}
+
+
+// Delete Team
+function deleteTeam(id) {
+
+    if (matches.some(m =>
+        m.team1Id === id || m.team2Id === id)) {
+        alert("Cannot delete a team that has scheduled matches.");
+        return;
+    }
+
+    teams = teams.filter(team => team.id !== id);
+
+    displayTeams();
+    updateTeamOptions();
+    updateDashboard();
+}
+
+
+// Update Team Dropdown
+function updateTeamOptions() {
+
+    let options = '<option value="">Select Team</option>';
+
+    teams.forEach(team => {
+        options += `<option value="${team.id}">
+        ${team.name} (${team.sport})</option>`;
+    });
+
+    document.getElementById("team1").innerHTML = options;
+    document.getElementById("team2").innerHTML = options;
+}
+
+
+// Schedule Match
+document.getElementById("matchForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let id1 = Number(document.getElementById("team1").value);
+    let id2 = Number(document.getElementById("team2").value);
+    let date = document.getElementById("matchDate").value;
+    let sport = document.getElementById("matchSport").value;
+
+    if (id1 === id2) {
+        alert("Please select two different teams!");
+        return;
+    }
+
+    let t1 = teams.find(t => t.id === id1);
+    let t2 = teams.find(t => t.id === id2);
+
+    if (!t1 || !t2 || t1.sport !== sport || t2.sport !== sport) {
+        alert("Both teams must be registered for the selected sport!");
+        return;
+    }
+
+    let match = {
+        id: matchID++,
+        team1Id: id1,
+        team2Id: id2,
+        team1: t1.name,
+        team2: t2.name,
+        date: date,
+        sport: sport,
+        status: "Upcoming"
+    };
+
+    matches.push(match);
+
+    displayMatches();
+    updateResultOptions();
+    updateDashboard();
+
+    document.getElementById("matchMessage").textContent =
+        "Match scheduled successfully!";
+
+    this.reset();
+});
+
+
+// Display Matches
+function displayMatches() {
+
+    let table = document.getElementById("matchTable");
+    table.innerHTML = "";
+
+    matches.forEach(match => {
+
+        table.innerHTML += `
+        <tr>
+            <td>${match.id}</td>
+            <td>${match.team1}</td>
+            <td>${match.team2}</td>
+            <td>${match.date}</td>
+            <td>${match.sport}</td>
+            <td>${match.status}</td>
+        </tr>`;
+    });
+}
+
+
+// Update Match Dropdown
+function updateResultOptions() {
+
+    let options = '<option value="">Select Match</option>';
+
+    matches.filter(m => m.status === "Upcoming")
+    .forEach(match => {
+
+        options += `<option value="${match.id}">
+        ${match.team1} vs ${match.team2}
+        </option>`;
+    });
+
+    document.getElementById("resultMatch").innerHTML = options;
+}
+
+
+// Update Match Results
+document.getElementById("resultForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let id = Number(document.getElementById("resultMatch").value);
+    let score1 = Number(document.getElementById("score1").value);
+    let score2 = Number(document.getElementById("score2").value);
+
+    let match = matches.find(m => m.id === id);
+
+    if (!match || match.status !== "Upcoming") {
+        alert("Please select a valid upcoming match.");
+        return;
+    }
+
+    let winner;
+
+    if (score1 > score2) {
+        winner = match.team1;
+    }
+    else if (score2 > score1) {
+        winner = match.team2;
+    }
+    else {
+        winner = "Draw";
+    }
+
+    results.push({
+        match: match.team1 + " vs " + match.team2,
+        score: score1 + " - " + score2,
+        winner: winner
+    });
+
+    match.status = "Completed";
+
+    displayMatches();
+    displayResults();
+    updateResultOptions();
+    updateDashboard();
+
+    document.getElementById("resultMessage").textContent =
+        "Match result updated successfully!";
+
+    this.reset();
+});
+
+
+// Display Results
+function displayResults() {
+
+    let table = document.getElementById("resultTable");
+    table.innerHTML = "";
+
+    results.forEach(result => {
+
+        table.innerHTML += `
+        <tr>
+            <td>${result.match}</td>
+            <td>${result.score}</td>
+            <td>${result.winner}</td>
+        </tr>`;
+    });
+}
+
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
